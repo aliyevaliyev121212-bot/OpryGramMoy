@@ -8,9 +8,13 @@ local.properties
 # Signing keys and secrets
 *.jks
 *.keystore
+*.env
 .env
 .env.*
 secrets.properties
+API_KEYS
+google-services.json
+agconnect-services.json
 
 # Go
 /vendor/
