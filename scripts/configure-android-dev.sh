@@ -4,13 +4,13 @@ set -eo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
 CLIENT="$ROOT/android/gramsrv-telegram"
 
-HOST="$HOST"
+HOST="$OPRYGRAM_BOOTSTRAP_HOST"
 if [ -z "$HOST" ]; then HOST=127.0.0.1; fi
 PORT="$OPRYGRAM_BOOTSTRAP_PORT"
 if [ -z "$PORT" ]; then PORT=2398; fi
-APP_ID="$APP_ID"
+APP_ID="$OPRYGRAM_APP_ID"
 if [ -z "$APP_ID" ]; then APP_ID=4; fi
-APP_HASH="$APP_HASH"
+APP_HASH="$OPRYGRAM_APP_HASH"
 if [ -z "$APP_HASH" ]; then APP_HASH=oprygram-local-development; fi
 
 if [[ ! "$HOST" =~ ^[A-Za-z0-9.-]+$ ]]; then
