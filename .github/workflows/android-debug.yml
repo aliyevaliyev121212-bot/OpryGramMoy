@@ -22,10 +22,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout OpryGram with pinned sources
+      - name: Checkout OpryGram workspace
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+          fetch-depth: 1
+
+      - name: Fetch pinned source submodules
+        timeout-minutes: 25
+        run: |
+          git submodule sync --recursive
+          for attempt in 1 2 3; do
+            if git submodule update --init --recursive --depth 1 --jobs 2; then
+              exit 0
+            fi
+            echo "Submodule fetch attempt $attempt failed."
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
+          done
+          echo "Unable to fetch pinned source submodules after 3 attempts."
+          exit 1
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
