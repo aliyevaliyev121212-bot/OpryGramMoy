@@ -4,7 +4,7 @@ OpryGram is a planned independent Android messenger with its own accounts and se
 
 ## Project status
 
-**Integration bootstrap.** The repository now pins a Go backend candidate and an Android client candidate as Git submodules. The Android client has not yet been converted to OpryGram, and there is no verified OpryGram APK or deployed production backend.
+**Integration bootstrap.** The repository now pins a Go backend candidate and an Android client candidate as Git submodules. The Android client has not yet been fully converted to OpryGram, and there is no verified OpryGram APK or deployed production backend. A Firebase-free local debug configuration script is available; push notifications are disabled in that test setup.
 
 ## Source layout
 
