@@ -25,7 +25,7 @@ Do not reuse the development key for production. Generate and protect a separate
 - Replace Telegram logos, names, store links, deep links, update endpoints, and support contacts.
 - Generate OpryGram signing keys outside the repository. Do not use the upstream dummy keystore.
 - Configure OpryGram-owned Firebase/push services or explicitly disable unsupported push flows.
-- Obtain OpryGram's own API ID/hash where required. Never ship the upstream Telegram values from `BuildVars.java`.
+- For the pinned gramsrv revision, API ID `4` is classified as Android and `auth.sendCode` records the API ID without validating the app hash; the local helper therefore uses ID `4` plus a clearly marked development hash. Recheck this behavior if the server revision changes. Never ship the upstream Telegram app hash or its Google/Firebase credentials.
 - Disable Telegram-only passkey, billing, store, and OAuth integrations until they have OpryGram-owned configuration.
 
 ## Private-server connectivity
