@@ -2,42 +2,49 @@
 
 ## Current candidate
 
-The initial Android source base is `android/gramsrv-telegram`. It is a Telegram-derived Android project, not an OpryGram client and not proven to be preconfigured for gramsrv.
+The initial Android source base is `android/gramsrv-telegram`. It is a Telegram-derived Android project, not yet an OpryGram-branded client.
 
-The pinned source still contains Telegram-specific defaults:
+The pinned source contains Telegram-specific defaults:
 
 - `BuildVars.java` uses Telegram's application ID/hash and Telegram store/auth identifiers.
 - Root `gradle.properties` defaults `APP_PACKAGE` to `org.telegram.messenger`.
 - The debug application variant adds the `.beta` suffix.
-- Native `Handshake.cpp` embeds Telegram RSA public keys and fingerprints.
-- The source search found no `gramsrv` references.
+- `ConnectionsManager.cpp::initDatacenters()` bootstraps DC 2 at `10.172.61.102:2398`, a private-network address that must be replaced for the OpryGram deployment.
+- The source search found no literal `gramsrv` references, so compatibility must be tested rather than assumed.
 
-Treat this as a generic Android client base. We must implement and test the private-server patch ourselves.
+## Positive compatibility finding
+
+The RSA public key embedded in the pinned Android client's `TMessagesProj/jni/tgnet/Handshake.cpp` exactly matches gramsrv's pinned development key at `backend/gramsrv/deploy/docker/assets/test-server-rsa.pub`. The corresponding fingerprint in the client also matches the server's development identity. This is a useful starting point for private development testing.
+
+Do not reuse the development key for production. Generate and protect a separate production server identity, then update the client's trusted public key and fingerprint through a reviewed build.
 
 ## Required identity changes
 
-- Application ID: `com.oprygram.messenger` (including debug/test variants; no accidental Telegram package suffix).
+- Application ID: `com.oprygram.messenger` for release; use a clearly separated debug suffix if needed.
 - App display name and launcher resources: OpryGram.
 - Replace Telegram logos, names, store links, deep links, update endpoints, and support contacts.
-- Generate OpryGram signing keys outside the repository.
+- Generate OpryGram signing keys outside the repository. Do not use the upstream dummy keystore.
 - Configure OpryGram-owned Firebase/push services or explicitly disable unsupported push flows.
 - Obtain OpryGram's own API ID/hash where required. Never ship the upstream Telegram values from `BuildVars.java`.
 - Disable Telegram-only passkey, billing, store, and OAuth integrations until they have OpryGram-owned configuration.
 
 ## Private-server connectivity
 
-The pinned gramsrv README states that stock Telegram clients trust Telegram production data centers and RSA keys. A private-server client needs the server-specific endpoint and matching public-key configuration.
+The pinned gramsrv README says stock Telegram clients need a private-server endpoint and RSA-key configuration. The development RSA key is already aligned, but the initial bootstrap address in the Android client is not.
 
-Relevant client implementation points identified in the pinned source:
+Required work:
 
-1. `TMessagesProj/jni/tgnet/Handshake.cpp` — embedded RSA public keys and fingerprints.
-2. `TMessagesProj/jni/tgnet/Datacenter.cpp` and `ConnectionsManager.cpp` — datacenter address storage and connection routing.
-3. `TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java` — Java bridge for applying datacenter addresses.
-4. `TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java` — app API credentials and Telegram-specific service identifiers.
+1. Replace `10.172.61.102:2398` in `TMessagesProj/jni/tgnet/ConnectionsManager.cpp::initDatacenters()` with the actual OpryGram test-server host and MTProto port.
+2. Keep the matching development RSA key only for isolated test builds.
+3. Confirm the server's `help.getConfig` response advertises reachable DC addresses for the Android device.
+4. Verify login/OTP delivery, session persistence, and account recovery.
+5. Verify updates, media transfer, CDN behavior, and push notifications.
 
-The gramsrv repository includes a development test public key. Use it only for a private development build and verify the matching fingerprint from the actual key material. Never put a server private key in the Android app or repository. Production must use a separately generated server identity.
+Do not hardcode private keys, OTP secrets, or production credentials into the APK or Git history. A server hostname/IP and port are deployment configuration, not a substitute for the RSA trust key.
 
-Do not hardcode OTP secrets, production hosts, or credentials into the APK or Git history.
+## Build baseline
+
+The pinned client uses Gradle 8.13, Android Gradle Plugin 8.13.2, SDK 36, NDK 27.2.12479018, and CMake 3.22.1. See [BUILD.md](BUILD.md).
 
 ## Compatibility gate
 
