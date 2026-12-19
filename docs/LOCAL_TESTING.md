@@ -33,9 +33,9 @@ From the OpryGram repository root:
 .\scripts\configure-android-dev.ps1
 ```
 
-By default, this sets the client bootstrap address to `127.0.0.1:2398`, the Android package to `com.oprygram.messenger`, and the debug suffix to `.debug`. It uses API ID `4` so the pinned gramsrv server recognizes the client as Android; the server's current `auth.sendCode` path records the API ID and does not validate the app hash. The local hash marker is not a production credential.
+By default, this sets the client bootstrap address to `127.0.0.1:2398`, the Android package to `com.oprygram.messenger`, and the debug suffix to `.debug`. It also disables the upstream Telegram Firebase configuration and push provider in the local checkout. It uses API ID `4` so the pinned gramsrv server recognizes the client as Android; the server's current `auth.sendCode` path records the API ID and does not validate the app hash. The local hash marker is not a production credential.
 
-Before building, create a Firebase project and register an Android app with package `com.oprygram.messenger.debug`. Replace `android/gramsrv-telegram/TMessagesProj_App/google-services.json` with the configuration downloaded for that app. The checked-in file belongs to the upstream Telegram app and will not match OpryGram's package.
+The setup helper disables Firebase and push for this first local build, so no Firebase project is needed yet. Push notifications will not work until OpryGram configures its own push provider.
 
 You can override the local endpoint or app metadata with environment variables before running the script. These edits are made inside the checked-out submodule only and are not committed automatically.
 
