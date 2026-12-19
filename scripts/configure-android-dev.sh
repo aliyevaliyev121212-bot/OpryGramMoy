@@ -25,6 +25,10 @@ if [[ ! "$APP_ID" =~ ^[0-9]+$ ]]; then
   echo "OPRYGRAM_APP_ID must be numeric." >&2
   exit 1
 fi
+if [[ ! "$APP_HASH" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "OPRYGRAM_APP_HASH may contain only letters, digits, _ and -." >&2
+  exit 1
+fi
 if [[ ! -f "$CLIENT/TMessagesProj/jni/tgnet/ConnectionsManager.cpp" || ! -f "$CLIENT/TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java" ]]; then
   echo "Android submodule is missing. Run: git submodule update --init --recursive" >&2
   exit 1
