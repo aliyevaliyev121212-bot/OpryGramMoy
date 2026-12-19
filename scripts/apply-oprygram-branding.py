@@ -15,14 +15,13 @@ for path in (strings, manifest):
 
 content = strings.read_text(encoding="utf-8")
 for key in ("AppName", "AppNameBeta"):
-    pattern = rf'(<string\\s+name="{key}">)(.*?)(</string>)'
-    updated, count = re.subn(pattern, rf'\\g<1>OpryGram\\g<3>', content, count=1, flags=re.DOTALL)
-    if count != 1 and not re.search(pattern, content, flags=re.DOTALL):
-        raise SystemExit(f"Could not locate {key} in {strings}")
+    pattern = rf'(<string\s+name="{key}">)(.*?)(</string>)'
+    updated, count = re.subn(pattern, rf'\g<1>OpryGram\g<3>', content, count=1, flags=re.DOTALL)
+    if count != 1:
+        raise SystemExit(f"Could not safely locate {key} in {strings}")
     content = updated
 strings.write_text(content, encoding="utf-8")
 
-# A simple black tile with a centered white O mark, implemented as a vector.
 drawable.parent.mkdir(parents=True, exist_ok=True)
 drawable.write_text("""<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -37,7 +36,7 @@ drawable.write_text("""<?xml version="1.0" encoding="utf-8"?>
 """, encoding="utf-8")
 
 manifest_text = manifest.read_text(encoding="utf-8")
-alias = re.search(r'<activity-alias\\b(?:(?!</activity-alias>).)*android:name="org\\.telegram\\.messenger\\.DefaultIcon"(?:(?!</activity-alias>).)*</activity-alias>', manifest_text, re.DOTALL)
+alias = re.search(r'<activity-alias\b(?:(?!</activity-alias>).)*android:name="org\.telegram\.messenger\.DefaultIcon"(?:(?!</activity-alias>).)*</activity-alias>', manifest_text, re.DOTALL)
 if not alias:
     raise SystemExit("Could not locate DefaultIcon launcher alias; refusing to patch manifest.")
 block = alias.group(0)
@@ -47,7 +46,7 @@ for attr in ("icon", "roundIcon"):
     if re.search(pattern, block):
         block = re.sub(pattern, replacement, block, count=1)
     else:
-        block = block.replace("android:exported=", replacement + "\\n            android:exported=", 1)
+        block = block.replace("android:exported=", replacement + "\n            android:exported=", 1)
 manifest_text = manifest_text[:alias.start()] + block + manifest_text[alias.end():]
 manifest.write_text(manifest_text, encoding="utf-8")
 
