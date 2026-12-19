@@ -1,0 +1,22 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+.env
+.env.*
+secrets.properties
+
+# Go
+/vendor/
+*.test
+*.out
+
+# OS
+.DS_Store
+Thumbs.db
