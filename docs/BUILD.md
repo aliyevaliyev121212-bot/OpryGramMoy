@@ -28,7 +28,7 @@ The upstream project contains Telegram-specific defaults, so an unmodified APK i
 
 ## Apply local development settings
 
-On Windows, use the included PowerShell helper with its safe loopback development defaults:
+On Windows, use the included PowerShell helper with its safe loopback development defaults. It also disables Firebase and push in the local checkout, so you do not need to create a Firebase project for the first debug build:
 
 ```powershell
 .\scripts\configure-android-dev.ps1
@@ -44,7 +44,7 @@ export OPRYGRAM_APP_HASH="your-app-hash"
 bash scripts/configure-android-dev.sh
 ```
 
-The script modifies only the checked-out Android submodule working tree. It does not commit credentials or changes back to the upstream repository. Re-run it after resetting/reinitializing the submodule. It changes the bootstrap address, app metadata, package ID, and debug suffix only. The pinned app module still requires a matching OpryGram Firebase configuration: create an Android app with package `com.oprygram.messenger.debug` and replace `android/gramsrv-telegram/TMessagesProj_App/google-services.json` before building. Never use the checked-in upstream Telegram Firebase configuration for OpryGram. OAuth, billing, full branding, and release signing remain separate work.
+The helper modifies only the checked-out Android submodule working tree. It changes the bootstrap address, app metadata, package ID, and debug suffix, disables the Google Services Gradle plugin, installs a no-op development push provider, and removes the upstream Telegram `google-services.json` from the local checkout. Push notifications are therefore unavailable in this first build. OAuth, billing, full branding, and release signing remain separate work.
 
 ## Build validation
 
