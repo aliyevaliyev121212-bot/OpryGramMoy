@@ -39,4 +39,4 @@ git submodule update --init --recursive
 
 The upstream Android client currently contains Telegram-specific app credentials and service configuration. Do not publish it as OpryGram until those are replaced, the client is patched for the private backend, and a debug build has passed end-to-end tests.
 
-See [Architecture](docs/ARCHITECTURE.md), [Client integration](docs/CLIENT_INTEGRATION.md), [Upstreams](docs/UPSTREAMS.md), and [Roadmap](docs/ROADMAP.md).
+See [Architecture](docs/ARCHITECTURE.md), [Client integration](docs/CLIENT_INTEGRATION.md), [Local testing](docs/LOCAL_TESTING.md), [Build notes](docs/BUILD.md), [Upstreams](docs/UPSTREAMS.md), and [Roadmap](docs/ROADMAP.md).
