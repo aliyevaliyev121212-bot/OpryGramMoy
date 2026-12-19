@@ -46,4 +46,8 @@ Replace-OneRegex $appGradle 'applicationIdSuffix "\.beta"' 'applicationIdSuffix 
 
 Write-Host "Applied local OpryGram development settings."
 Write-Host "Bootstrap endpoint and app credentials were not printed."
-Write-Host "Firebase/push, OAuth, billing, full branding, and release signing remain separate work."
+Write-Host "Firebase and push are disabled for this local test build; notifications will not work yet."
+
+$patcher = Join-Path $root "scripts/disable-firebase-dev.py"
+python $patcher
+if ($LASTEXITCODE -ne 0) { throw "Firebase development patch failed." }
