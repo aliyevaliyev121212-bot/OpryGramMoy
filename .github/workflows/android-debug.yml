@@ -28,20 +28,37 @@ jobs:
           submodules: false
           fetch-depth: 1
 
-      - name: Fetch pinned source submodules
-        timeout-minutes: 25
+      - name: Sync pinned source submodules
+        run: git submodule sync --recursive
+
+      - name: Fetch gramsrv backend source
+        timeout-minutes: 12
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          git submodule sync --recursive
-          for attempt in 1 2 3; do
-            if git submodule update --init --recursive --depth 1 --jobs 2; then
+          for attempt in 1 2; do
+            echo "Fetching backend/gramsrv (attempt $attempt/2)"
+            if timeout 5m git -c protocol.version=2 submodule update --init --recursive --depth 1 --jobs 1 backend/gramsrv; then
               exit 0
             fi
-            echo "Submodule fetch attempt $attempt failed."
-            if [ "$attempt" -lt 3 ]; then
-              sleep 10
-            fi
+            sleep 5
           done
-          echo "Unable to fetch pinned source submodules after 3 attempts."
+          echo "Backend source fetch failed after two attempts."
+          exit 1
+
+      - name: Fetch Android client source
+        timeout-minutes: 12
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          for attempt in 1 2; do
+            echo "Fetching android/gramsrv-telegram (attempt $attempt/2)"
+            if timeout 5m git -c protocol.version=2 submodule update --init --recursive --depth 1 --jobs 1 android/gramsrv-telegram; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Android client source fetch failed after two attempts."
           exit 1
 
       - name: Set up JDK 17
