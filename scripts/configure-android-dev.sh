@@ -84,5 +84,7 @@ replace_one(
 )
 print("Applied local OpryGram development settings.")
 print("Bootstrap endpoint and app credentials were not printed.")
-print("Firebase/push, OAuth, billing, branding, and release signing still require separate configuration.")
+print("Firebase and push are disabled for this local test build; notifications will not work yet.")
 PY
+
+python3 "$ROOT/scripts/disable-firebase-dev.py"
