@@ -2,7 +2,7 @@
 
 ## Current candidate
 
-The initial Android source base is `android/gramsrv-telegram`. It is a Telegram-derived Android project, not yet an OpryGram-branded client.
+The initial Android source base is `android/gramsrv-telegram`. It remains a Telegram-derived Android project. The local setup script now changes the Android launcher/display name strings (`AppName` and `AppNameBeta`) to `OpryGram`; launcher artwork and deeper Telegram-specific identity integrations still require replacement.
 
 The pinned source contains Telegram-specific defaults:
 
@@ -21,7 +21,7 @@ Do not reuse the development key for production. Generate and protect a separate
 ## Required identity changes
 
 - Application ID: `com.oprygram.messenger` for release; use a clearly separated debug suffix if needed.
-- App display name and launcher resources: OpryGram.
+- App display name: the local setup script sets `AppName` and `AppNameBeta` to `OpryGram`. Launcher artwork is not yet replaced.
 - Replace Telegram logos, names, store links, deep links, update endpoints, and support contacts.
 - Generate OpryGram signing keys outside the repository. Do not use the upstream dummy keystore.
 - Configure OpryGram-owned Firebase/push services or explicitly disable unsupported push flows.
