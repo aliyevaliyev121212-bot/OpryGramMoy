@@ -28,7 +28,13 @@ The upstream project contains Telegram-specific defaults, so an unmodified APK i
 
 ## Apply local development settings
 
-After the private test server is reachable and you have the app credentials, export them locally:
+On Windows, use the included PowerShell helper with its safe loopback development defaults:
+
+```powershell
+.\\scripts\\configure-android-dev.ps1
+```
+
+For Linux/macOS, the Bash helper is also available. It uses the same loopback defaults and accepts environment overrides. After the private test server is reachable, you may override the settings locally:
 
 ```bash
 export OPRYGRAM_BOOTSTRAP_HOST="your-test-server.example"
