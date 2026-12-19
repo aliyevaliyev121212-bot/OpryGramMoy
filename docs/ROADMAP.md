@@ -3,20 +3,24 @@
 ## Stage 0: Repository bootstrap
 
 - [x] Create project documentation and repository hygiene files
-- [ ] Record upstream repository revisions and license obligations
-- [ ] Define development environment and reproducible build instructions
+- [x] Pin gramsrv backend and Android client as Git submodules
+- [x] Record upstream revisions and license notes
+- [ ] Complete dependency/license review and reproducible build instructions
 
 ## Stage 1: Backend evaluation
 
-- [ ] Review gramsrv source, license, deployment requirements, and protocol coverage
+- [ ] Review pinned gramsrv source, deployment requirements, and protocol coverage
 - [ ] Run a private development instance
-- [ ] Document client connection requirements and security boundaries
+- [ ] Document the test server endpoint and public-key fingerprint
+- [ ] Verify login and basic messaging with a compatible test client
 
 ## Stage 2: Android client foundation
 
-- [ ] Select and pin a compatible Android client base
 - [ ] Set application ID to `com.oprygram.messenger`
-- [ ] Replace app identity, branding, and configuration
+- [ ] Replace app name, logos, resources, links, and update configuration
+- [ ] Replace Telegram API credentials with OpryGram-owned credentials
+- [ ] Replace or disable upstream Firebase/push configuration
+- [ ] Patch DC endpoints and server public-key configuration
 - [ ] Build and install a debug APK
 
 ## Stage 3: Core messaging
@@ -35,4 +39,4 @@
 
 ## Release gate
 
-No public release until authentication, authorization, data handling, abuse controls, backups, and upgrade behavior have been tested.
+No public release until authentication, authorization, data handling, abuse controls, backups, license compliance, and upgrade behavior have been tested.
