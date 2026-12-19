@@ -6,8 +6,9 @@ root = Path(__file__).resolve().parents[1]
 client = root / "android" / "gramsrv-telegram"
 gradle = client / "TMessagesProj_App" / "build.gradle"
 app_loader = client / "TMessagesProj_App" / "src" / "main" / "java" / "org" / "telegram" / "messenger" / "ApplicationLoaderImpl.java"
+base_loader = client / "TMessagesProj" / "src" / "main" / "java" / "org" / "telegram" / "messenger" / "ApplicationLoader.java"
 
-for path in (gradle, app_loader):
+for path in (gradle, app_loader, base_loader):
     if not path.is_file():
         raise SystemExit(f"Android source not found: {path}. Run git submodule update --init --recursive.")
 
@@ -19,7 +20,14 @@ if plugin_line in g:
 elif "OpryGram local development: Firebase/Google Services disabled." not in g:
     raise SystemExit("Could not safely locate Google Services plugin line in app Gradle file.")
 
+base_java = base_loader.read_text(encoding="utf-8")
+expected_provider_method = "protected PushListenerController.IPushListenerServiceProvider onCreatePushProvider()"
+if expected_provider_method not in base_java:
+    raise SystemExit("Pinned ApplicationLoader does not expose the expected push-provider override; refusing to patch.")
+
 java = app_loader.read_text(encoding="utf-8")
+if "class ApplicationLoaderImpl extends ApplicationLoader" not in java:
+    raise SystemExit("ApplicationLoaderImpl no longer extends ApplicationLoader; refusing to patch.")
 marker = "// OPRYGRAM_DEV_PUSH_PROVIDER"
 if marker not in java:
     pos = java.rfind("}")
