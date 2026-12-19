@@ -26,6 +26,20 @@ Use a compatible Android Studio installation or JDK 17 with the Android command-
 
 The upstream project contains Telegram-specific defaults, so an unmodified APK is not an OpryGram build and must not be distributed under the OpryGram name.
 
+## Apply local development settings
+
+After the private test server is reachable and you have the app credentials, export them locally:
+
+```bash
+export OPRYGRAM_BOOTSTRAP_HOST="your-test-server.example"
+export OPRYGRAM_BOOTSTRAP_PORT="2398"
+export OPRYGRAM_APP_ID="your-app-id"
+export OPRYGRAM_APP_HASH="your-app-hash"
+bash scripts/configure-android-dev.sh
+```
+
+The script modifies only the checked-out Android submodule working tree. It does not commit credentials or changes back to the upstream repository. Re-run it after resetting/reinitializing the submodule. It changes the bootstrap address, app credentials, package ID, and debug suffix only; Firebase/push, OAuth, billing, full branding, and release signing remain separate work.
+
 ## Build validation
 
 After the integration changes are made, first build a debug variant and test it against an isolated private server. Do not configure release signing or publish an artifact until the compatibility and security checks in [CLIENT_INTEGRATION.md](CLIENT_INTEGRATION.md) pass.
