@@ -53,6 +53,20 @@ ADMIN permissions must be individually scoped and revocable by OWNER.
 - Stars balances must be backed by a server-side ledger, not a client-editable number.
 - Do not describe collectibles as blockchain NFTs unless a real chain integration exists.
 
+## Upstream admin-console discovery
+
+The pinned gramsrv backend already contains a separate web console at `cmd/telesrv-admin`, including:
+- Dashboard and service status.
+- Account, channel, bot, message and moderation views.
+- Admin operator accounts and per-section permissions.
+- Audit log.
+- Stars ledger, gifts/collectibles, pricing and payment-related screens.
+- Server settings and configuration surfaces.
+
+The console authenticates through its own session and enforces permissions on the server. Its frontend also hides inaccessible sections, but the backend remains the security boundary.
+
+This is an upstream telesrv administration console, not yet an OpryGram-branded OWNER/ADMIN panel. It must be reviewed, adapted, configured and tested before being exposed. Keep it on a private management network, use strong unique secrets, and never embed admin credentials in the Android APK.
+
 ## Current implementation status
 
-The first Android debug build is still being prepared. The panels above are planned and are not yet implemented. The initial APK should be treated as a client/build milestone only; panel functionality will be delivered in later, separately verified commits.
+The first Android debug build is still being prepared. No OpryGram-branded control panel has been integrated or verified yet. The pinned backend does, however, provide a substantial existing admin-console foundation, so the next implementation step should adapt and securely deploy that console rather than build a second panel from scratch. The initial APK remains a client/build milestone only.
