@@ -31,7 +31,8 @@ function Replace-OneRegex([string]$Path, [string]$Pattern, [string]$Replacement,
     if ($matches.Count -eq 0 -and $content.Contains($Replacement)) { return }
     if ($matches.Count -ne 1) { throw "Could not safely patch $Label in $Path (matches: $($matches.Count))." }
     $evaluator = [System.Text.RegularExpressions.MatchEvaluator]{ param($match) return $Replacement }
-    $content = [regex]::Replace($content, $Pattern, $evaluator, 1, [System.Text.RegularExpressions.RegexOptions]::Multiline)
+    $regex = [regex]::new($Pattern, [System.Text.RegularExpressions.RegexOptions]::Multiline)
+    $content = $regex.Replace($content, $evaluator, 1)
     [System.IO.File]::WriteAllText($Path, $content, [System.Text.UTF8Encoding]::new($false))
 }
 
