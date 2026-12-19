@@ -58,3 +58,16 @@ Use the development login code `12345` only while the server remains loopback-on
 - A public/LAN deployment requires a real client-reachable IP, matching advertised DC settings, HTTPS for public web links, and a configured OTP delivery provider. The fixed development code is rejected for non-loopback listeners.
 - The Android submodule still contains upstream Firebase, OAuth, billing, update, and branding configuration. Do not publish or distribute the debug APK as a finished OpryGram release.
 - Never upload signing keystores, server private keys, OTP secrets, or environment files to GitHub.
+
+
+## Build APK in GitHub Actions
+
+The repository includes a workflow at `.github/workflows/android-debug.yml`.
+
+1. Open the repository on GitHub.
+2. Open **Actions**.
+3. Select **OpryGram Android debug build**.
+4. Choose **Run workflow**.
+5. When it finishes, open the run and download the `oprygram-debug-apk` artifact.
+
+The workflow builds the Android client from the pinned submodule revisions and uploads a debug APK. It does not deploy the backend or prove that login works; end-to-end testing still requires a running gramsrv server.
