@@ -2,7 +2,9 @@
 
 ## Current candidate
 
-The initial Android base is `android/gramsrv-telegram`, a Telegram-derived Android project. It is not yet an OpryGram client and must not be built or distributed as-is.
+The initial Android source base is `android/gramsrv-telegram`. It is a Telegram-derived Android project, not an OpryGram client and not proven to be preconfigured for gramsrv.
+
+The pinned source still contains Telegram-specific defaults: `BuildVars.java` declares Telegram's application ID/hash, and the Gradle project defaults to `org.telegram.messenger`. A code search of this pinned repository found no `gramsrv` references. Therefore, treat it as a generic Android client base and plan to implement the private-server patch ourselves.
 
 ## Required identity changes
 
@@ -15,7 +17,7 @@ The initial Android base is `android/gramsrv-telegram`, a Telegram-derived Andro
 
 ## Private-server connectivity
 
-The upstream server documentation states that stock Telegram clients trust Telegram production data centers and RSA keys. A private-server client needs the server-specific endpoint and matching public-key configuration.
+The pinned gramsrv README states that stock Telegram clients trust Telegram production data centers and RSA keys. A private-server client needs the server-specific endpoint and matching public-key configuration.
 
 Before changing client code, identify the exact implementation points in Java/Kotlin and native tgnet code for:
 
@@ -29,8 +31,8 @@ Do not hardcode private keys, OTP secrets, production hosts, or credentials into
 
 ## Compatibility gate
 
-Build a minimal debug client and connect it only to an isolated development server. Verify registration/login, message send/receive, reconnect, media, groups/channels, multi-device updates, and error handling before implementing extra UI features.
+Build a minimal debug client and connect it only to an isolated private server. Verify registration/login, message send/receive, reconnect, media, groups/channels, multi-device updates, and error handling before implementing extra UI features.
 
 ## exteraGram
 
-Use exteraGram initially as a visual/feature reference only. Any code-level cherry-pick requires a file-by-file license and compatibility review. Avoid importing its GPL-3.0 code into the client until the license implications are resolved.
+Use exteraGram initially as a visual/feature reference only. Its repository is GPL-3.0-or-later with additional terms, while the selected Android base's checked-in LICENSE is GPL version 2. Do not copy exteraGram source into this client unless a compatible licensing strategy is established. UI ideas can be independently implemented without copying its code.
