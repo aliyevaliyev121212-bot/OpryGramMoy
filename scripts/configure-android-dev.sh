@@ -4,15 +4,16 @@ set -eo pipefail
 ROOT="$(cd "$(dirname "$BASH_SOURCE")/.." && pwd)"
 CLIENT="$ROOT/android/gramsrv-telegram"
 
-if [ -z "$OPRYGRAM_BOOTSTRAP_HOST" ] || [ -z "$OPRYGRAM_APP_ID" ] || [ -z "$OPRYGRAM_APP_HASH" ]; then
-  echo "Set OPRYGRAM_BOOTSTRAP_HOST, OPRYGRAM_APP_ID, and OPRYGRAM_APP_HASH first." >&2
-  exit 1
-fi
-
+HOST="$HOST"
+if [ -z "$HOST" ]; then HOST=127.0.0.1; fi
 PORT="$OPRYGRAM_BOOTSTRAP_PORT"
 if [ -z "$PORT" ]; then PORT=2398; fi
+APP_ID="$APP_ID"
+if [ -z "$APP_ID" ]; then APP_ID=4; fi
+APP_HASH="$APP_HASH"
+if [ -z "$APP_HASH" ]; then APP_HASH=oprygram-local-development; fi
 
-if [[ ! "$OPRYGRAM_BOOTSTRAP_HOST" =~ ^[A-Za-z0-9.-]+$ ]]; then
+if [[ ! "$HOST" =~ ^[A-Za-z0-9.-]+$ ]]; then
   echo "Bootstrap host must be a DNS name or IPv4 address (no scheme or port)." >&2
   exit 1
 fi
@@ -20,7 +21,7 @@ if [[ ! "$PORT" =~ ^[0-9]+$ ]] || (( PORT < 1 || PORT > 65535 )); then
   echo "Bootstrap port must be between 1 and 65535." >&2
   exit 1
 fi
-if [[ ! "$OPRYGRAM_APP_ID" =~ ^[0-9]+$ ]]; then
+if [[ ! "$APP_ID" =~ ^[0-9]+$ ]]; then
   echo "OPRYGRAM_APP_ID must be numeric." >&2
   exit 1
 fi
@@ -29,7 +30,7 @@ if [[ ! -f "$CLIENT/TMessagesProj/jni/tgnet/ConnectionsManager.cpp" || ! -f "$CL
   exit 1
 fi
 
-export OPRYGRAM_BOOTSTRAP_HOST OPRYGRAM_APP_ID OPRYGRAM_APP_HASH CLIENT
+export OPRYGRAM_BOOTSTRAP_HOST="$HOST" OPRYGRAM_APP_ID="$APP_ID" OPRYGRAM_APP_HASH="$APP_HASH" CLIENT
 export OPRYGRAM_BOOTSTRAP_PORT="$PORT"
 python3 - <<'PY'
 import os
