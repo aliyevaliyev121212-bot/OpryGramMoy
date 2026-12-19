@@ -1,0 +1,6 @@
+[submodule "backend/gramsrv"]
+	path = backend/gramsrv
+	url = https://github.com/iamxvbaba/gramsrv.git
+[submodule "android/gramsrv-telegram"]
+	path = android/gramsrv-telegram
+	url = https://github.com/iamxvbaba/gramsrv-telegram.git
