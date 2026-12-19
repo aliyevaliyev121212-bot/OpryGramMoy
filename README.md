@@ -4,22 +4,39 @@ OpryGram is a planned independent Android messenger with its own accounts and se
 
 ## Project status
 
-**Bootstrap stage.** This repository currently contains project documentation only. There is no buildable APK, completed Android client, or deployed backend yet.
+**Integration bootstrap.** The repository now pins a Go backend candidate and an Android client candidate as Git submodules. The Android client has not yet been converted to OpryGram, and there is no verified OpryGram APK or deployed production backend.
 
-## Planned components
+## Source layout
 
-- Android client (`com.oprygram.messenger`)
-- Self-hosted backend, evaluating [gramsrv](https://github.com/iamxvbaba/gramsrv)
+- `backend/gramsrv` — pinned self-hosted MTProto backend candidate.
+- `android/gramsrv-telegram` — pinned Android client base candidate.
+- `docs/UPSTREAMS.md` — source revisions and license notes.
+- `docs/CLIENT_INTEGRATION.md` — required Android identity and server-connection work.
+- exteraGram — UI/UX reference only; not copied into the client.
+
+## Clone with source dependencies
+
+```bash
+git clone --recurse-submodules https://github.com/aliyevaliyev121212-bot/OpryGramMoy.git
+```
+
+If already cloned:
+
+```bash
+git submodule update --init --recursive
+```
+
+## Planned product
+
+- Android application ID: `com.oprygram.messenger`
+- Independent OpryGram accounts and infrastructure
 - Minimalist, familiar messenger interface
 - Private chats, groups, channels, and media
 - Owner/admin tools
-- Stars and collectible-style features, planned for later stages
+- Stars and collectible-style features after core messaging is stable
 
-## Development principles
+## Important
 
-1. Verify upstream compatibility and licenses before importing code.
-2. Keep secrets, signing keys, API credentials, and production endpoints out of Git.
-3. Build and test a private development network before public release.
-4. Mark features as implemented only after they are tested.
+The upstream Android client currently contains Telegram-specific app credentials and service configuration. Do not publish it as OpryGram until those are replaced, the client is patched for the private backend, and a debug build has passed end-to-end tests.
 
-See [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), and [Getting started](docs/START_HERE.md).
+See [Architecture](docs/ARCHITECTURE.md), [Client integration](docs/CLIENT_INTEGRATION.md), [Upstreams](docs/UPSTREAMS.md), and [Roadmap](docs/ROADMAP.md).
