@@ -12,8 +12,8 @@ if not strings.is_file():
 
 content = strings.read_text(encoding="utf-8")
 for key in ("AppName", "AppNameBeta"):
-    pattern = rf'(<string\\s+name="{key}">)(.*?)(</string>)'
-    updated, count = re.subn(pattern, rf'\\g<1>OpryGram\\g<3>', content, count=1, flags=re.DOTALL)
+    pattern = rf'(<string\s+name="{key}">)(.*?)(</string>)'
+    updated, count = re.subn(pattern, rf'\g<1>OpryGram\g<3>', content, count=1, flags=re.DOTALL)
     if count == 0 and not re.search(pattern, content, flags=re.DOTALL):
         raise SystemExit(f"Could not locate {key} in {strings}")
     content = updated
