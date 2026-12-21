@@ -301,11 +301,10 @@ func TestGiveGiftAllDryRunAndExecute(t *testing.T) {
 	defer upstream.Close()
 
 	s := &server{
-		cfg: config{
+		cfg: uiConfig{
 			AdminAPIURL:   upstream.URL,
 			AdminAPIToken: "test-token",
 		},
-		httpClient: upstream.Client(),
 		giftRecipientLister: func(ctx context.Context, limit int) ([]int64, error) {
 			return []int64{10, 20, 30}, nil
 		},
@@ -391,8 +390,8 @@ def patch_go_backend() -> None:
         server_go,
         [
             (
-                "\thttpClient *http.Client\n",
-                "\thttpClient *http.Client\n\tgiftRecipientLister func(ctx context.Context, limit int) ([]int64, error)\n",
+                "\tproxyPolicy trustedproxy.Policy\n",
+                "\tproxyPolicy trustedproxy.Policy\n\tgiftRecipientLister func(ctx context.Context, limit int) ([]int64, error)\n",
                 "giftRecipientLister field on server struct",
             ),
             (
