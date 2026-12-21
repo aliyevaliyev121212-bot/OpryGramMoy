@@ -59,3 +59,7 @@ if ($LASTEXITCODE -ne 0) { throw "Client debranding patch failed." }
 $brander = Join-Path $root "scripts/apply-oprygram-branding.py"
 python $brander
 if ($LASTEXITCODE -ne 0) { throw "OpryGram branding patch failed." }
+
+$features = Join-Path $root "scripts/patch-android-features.py"
+python $features
+if ($LASTEXITCODE -ne 0) { throw "OpryGram Android features patch failed." }

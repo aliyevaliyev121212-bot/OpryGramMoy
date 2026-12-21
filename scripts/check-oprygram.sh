@@ -94,7 +94,18 @@ grep -q '"com.oprygram.messenger.debug".equals' "$BV"
 grep -q 'MIIBCgKCAQEAOPRYGRAMNEW' "$HS"
 grep -q '0x0123456789abcdef' "$HS"
 
-echo "5) Checking submodule pins match docs/UPSTREAMS.md..."
+echo "5) Testing scripts/patch-android-features.py against fixture..."
+TMP_ANDROID=$(mktemp -d)
+mkdir -p "$TMP_ANDROID/TMessagesProj/src/main"
+OPRYGRAM_CLIENT_DIR="$TMP_ANDROID" python3 scripts/patch-android-features.py
+test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/oprygram/gifts.json"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/oprygram/nft/01_golden_star.svg"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/NftOrbitView.java"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/OpryGramCatalog.java"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/OpryGramFonts.java"
+rm -rf "$TMP_ANDROID"
+
+echo "6) Checking submodule pins match docs/UPSTREAMS.md..."
 GRAMSRV_PIN=$(git ls-tree HEAD backend/gramsrv | awk '{print $3}')
 CLIENT_PIN=$(git ls-tree HEAD android/gramsrv-telegram | awk '{print $3}')
 if [ -n "$GRAMSRV_PIN" ]; then grep -q "$GRAMSRV_PIN" docs/UPSTREAMS.md; fi

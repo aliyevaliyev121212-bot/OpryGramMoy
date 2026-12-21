@@ -94,3 +94,4 @@ PY
 python3 "$ROOT/scripts/disable-firebase-dev.py"
 python3 "$ROOT/scripts/debrand-client.py"
 python3 "$ROOT/scripts/apply-oprygram-branding.py"
+python3 "$ROOT/scripts/patch-android-features.py"

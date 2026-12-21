@@ -11,7 +11,7 @@ No feature is marked complete here unless verified in code, scripts, or CI.
 
 - [x] GitHub repository & pinned submodules (`gramsrv`, `gramsrv-telegram`).
 - [x] License audit of pinned `LICENSE` files (`Apache-2.0` backend, `GPL-2.0` client; `exteraGram` reference-only).
-- [x] Debug APK CI builds cleanly (`.github/workflows/android-debug.yml`, run `50483982537`).
+- [x] Debug APK CI builds cleanly (`.github/workflows/android-debug.yml`, runs `50483982537` and `50830089949` — 37m6s, `oprygram-debug-apk` artifact verified).
 - [x] App name (`OpryGram`), package ID (`com.oprygram.messenger`), debug suffix (`.debug`), launcher icon (`oprygram_launcher.xml`).
 - [x] Firebase / Google Services disabled in dev builds (`scripts/disable-firebase-dev.py`).
 - [x] Deep `BuildVars.java` debranding (`scripts/debrand-client.py`): clears `SAFETYNET_KEY`, `GOOGLE_AUTH_CLIENT_ID`, `HUAWEI_APP_ID`, `PLAYSTORE_APP_URL`, `HUAWEI_STORE_URL`; sets `IS_BILLING_UNAVAILABLE=true`, `SUPPORTS_PASSKEYS=false`, `CHECK_UPDATES=false`; fixes `isBetaApp()` package check to `com.oprygram.messenger.debug`.
@@ -21,6 +21,9 @@ No feature is marked complete here unless verified in code, scripts, or CI.
 - [x] Reusable OpryGram assets imported with provenance (`assets/nft/*.svg`, `assets/stars/*.svg`, `assets/gifts/*.jpg`, `catalog/gifts.json`).
 - [x] Release signing helper (`scripts/setup-release-secrets.sh`) and signed release CI workflow (`.github/workflows/android-release.yml`).
 - [x] Production reverse-proxy template (`deploy/Caddyfile.example`), verified backup wrapper (`scripts/backup-gramsrv.sh` using `gramsrv-backup backup` + `verify`), and guide (`docs/PRODUCTION_DEPLOY.md`).
+- [x] `scripts/apply-admin-patches.py`: rebrands `cmd/telesrv-admin` to OpryGram, adds `OWNER`/`ADMIN` role badge + role presets (`AdminUsersPage.tsx`), adds real bulk gift/NFT endpoint `POST /api/actions/give-gift-all` (gated by `gifts.manage`, dry-run + idempotent per-user delivery through `/v1/gifts/give`, Go unit tests in `givegifts_all_test.go`), and adds `All users (Bulk)` tab in `GiveGiftForm.tsx`.
+- [x] `scripts/patch-android-features.py`: bundles `assets/gifts`, `assets/nft`, `assets/stars`, `catalog/gifts.json` into the Android client and adds `NftOrbitView.java` (solar-system rotating ring), `OpryGramCatalog.java`, and `OpryGramFonts.java`.
+- [x] `.github/workflows/oprygram-admin-ci.yml`: compiles `cmd/telesrv-admin`, runs Go tests (including `TestGiveGiftAll`), and builds the React/TS frontend (`npm ci && npm run build`).
 
 ## Existing upstream backend capabilities (need adaptation & live testing)
 
