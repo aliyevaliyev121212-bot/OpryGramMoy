@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "note": "Внутренние цены OpryGram. Реальные Telegram ID/star_count не используются без синхронизации.",
+  "gifts": [
+    {
+      "id": "plush-pepe",
+      "name": "Plush Pepe",
+      "image": "/gifts/plushpepe.jpg",
+      "rarity": "legendary",
+      "internalStars": 5000,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "durovs-cap",
+      "name": "Durov's Cap",
+      "image": "/gifts/durovscap.jpg",
+      "rarity": "legendary",
+      "internalStars": 3500,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "precious-peach",
+      "name": "Precious Peach",
+      "image": "/gifts/preciouspeach.jpg",
+      "rarity": "legendary",
+      "internalStars": 2800,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "lunar-snake",
+      "name": "Lunar Snake",
+      "image": "/gifts/lunarsnake.jpg",
+      "rarity": "legendary",
+      "internalStars": 2600,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "cookie-heart",
+      "name": "Cookie Heart",
+      "image": "/gifts/cookieheart.jpg",
+      "rarity": "epic",
+      "internalStars": 1800,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "signet-ring",
+      "name": "Signet Ring",
+      "image": "/gifts/signetring.jpg",
+      "rarity": "epic",
+      "internalStars": 1600,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "mini-oscar",
+      "name": "Mini Oscar",
+      "image": "/gifts/minioscar.jpg",
+      "rarity": "epic",
+      "internalStars": 1500,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "magic-potion",
+      "name": "Magic Potion",
+      "image": "/gifts/magicpotion.jpg",
+      "rarity": "epic",
+      "internalStars": 1200,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "perfume-bottle",
+      "name": "Perfume Bottle",
+      "image": "/gifts/perfumebottle.jpg",
+      "rarity": "epic",
+      "internalStars": 1100,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "swiss-watch",
+      "name": "Swiss Watch",
+      "image": "/gifts/swisswatch.jpg",
+      "rarity": "epic",
+      "internalStars": 1050,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "toy-bear",
+      "name": "Toy Bear",
+      "image": "/gifts/toybear.jpg",
+      "rarity": "epic",
+      "internalStars": 1000,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "tama-gadget",
+      "name": "Tama Gadget",
+      "image": "/gifts/tamagadget.jpg",
+      "rarity": "epic",
+      "internalStars": 950,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "eternal-rose",
+      "name": "Eternal Rose",
+      "image": "/gifts/eternalrose.jpg",
+      "rarity": "rare",
+      "internalStars": 900,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "eternal-candle",
+      "name": "Eternal Candle",
+      "image": "/gifts/eternalcandle.jpg",
+      "rarity": "rare",
+      "internalStars": 850,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "loot-bag",
+      "name": "Loot Bag",
+      "image": "/gifts/lootbag.jpg",
+      "rarity": "rare",
+      "internalStars": 750,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "astral-shard",
+      "name": "Astral Shard",
+      "image": "/gifts/astralshard.jpg",
+      "rarity": "rare",
+      "internalStars": 700,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "ion-gem",
+      "name": "Ion Gem",
+      "image": "/gifts/iongem.jpg",
+      "rarity": "rare",
+      "internalStars": 650,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "trapped-heart",
+      "name": "Trapped Heart",
+      "image": "/gifts/trappedheart.jpg",
+      "rarity": "rare",
+      "internalStars": 600,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "gem-signet",
+      "name": "Gem Signet",
+      "image": "/gifts/signetring.jpg",
+      "rarity": "rare",
+      "internalStars": 550,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "genie-lamp",
+      "name": "Genie Lamp",
+      "image": "/gifts/genielamp.jpg",
+      "rarity": "rare",
+      "internalStars": 500,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "scared-cat",
+      "name": "Scared Cat",
+      "image": "/gifts/scaredcat.jpg",
+      "rarity": "rare",
+      "internalStars": 480,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "neko-helmet",
+      "name": "Neko Helmet",
+      "image": "/gifts/nekohelmet.jpg",
+      "rarity": "rare",
+      "internalStars": 450,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "winter-wreath",
+      "name": "Winter Wreath",
+      "image": "/gifts/winterwreath.jpg",
+      "rarity": "rare",
+      "internalStars": 420,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "crystal-ball",
+      "name": "Crystal Ball",
+      "image": "/gifts/crystalball.jpg",
+      "rarity": "rare",
+      "internalStars": 400,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "evil-eye",
+      "name": "Evil Eye",
+      "image": "/gifts/evileye.jpg",
+      "rarity": "rare",
+      "internalStars": 380,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "love-candle",
+      "name": "Love Candle",
+      "image": "/gifts/lovecandle.jpg",
+      "rarity": "rare",
+      "internalStars": 360,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "electric-skull",
+      "name": "Electric Skull",
+      "image": "/gifts/electricskull.jpg",
+      "rarity": "rare",
+      "internalStars": 340,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "skull-flower",
+      "name": "Skull Flower",
+      "image": "/gifts/skullflower.jpg",
+      "rarity": "rare",
+      "internalStars": 320,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "sleigh-bell",
+      "name": "Sleigh Bell",
+      "image": "/gifts/sleighbell.jpg",
+      "rarity": "rare",
+      "internalStars": 310,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "love-potion",
+      "name": "Love Potion",
+      "image": "/gifts/lovepotion.jpg",
+      "rarity": "common",
+      "internalStars": 300,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "diamond-ring",
+      "name": "Diamond Ring",
+      "image": "/gifts/diamondring.jpg",
+      "rarity": "common",
+      "internalStars": 280,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "top-hat",
+      "name": "Top Hat",
+      "image": "/gifts/tophat.jpg",
+      "rarity": "common",
+      "internalStars": 250,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "vintage-cigar",
+      "name": "Vintage Cigar",
+      "image": "/gifts/vintagecigar.jpg",
+      "rarity": "common",
+      "internalStars": 240,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "kissed-frog",
+      "name": "Kissed Frog",
+      "image": "/gifts/kissedfrog.jpg",
+      "rarity": "common",
+      "internalStars": 220,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "berry-box",
+      "name": "Berry Box",
+      "image": "/gifts/berrybox.jpg",
+      "rarity": "common",
+      "internalStars": 200,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "ginger-cookie",
+      "name": "Ginger Cookie",
+      "image": "/gifts/gingercookie.jpg",
+      "rarity": "common",
+      "internalStars": 180,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "bunny-muffin",
+      "name": "Bunny Muffin",
+      "image": "/gifts/bunnymuffin.jpg",
+      "rarity": "common",
+      "internalStars": 160,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "record-player",
+      "name": "Record Player",
+      "image": "/gifts/recordplayer.jpg",
+      "rarity": "common",
+      "internalStars": 150,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "snow-globe",
+      "name": "Snow Globe",
+      "image": "/gifts/snowglobe.jpg",
+      "rarity": "common",
+      "internalStars": 140,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "jingle-bells",
+      "name": "Jingle Bells",
+      "image": "/gifts/jinglebell.jpg",
+      "rarity": "common",
+      "internalStars": 120,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "candy-cane",
+      "name": "Candy Cane",
+      "image": "/gifts/candycane.jpg",
+      "rarity": "common",
+      "internalStars": 100,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "party-sparkler",
+      "name": "Party Sparkler",
+      "image": "/gifts/partysparkler.jpg",
+      "rarity": "common",
+      "internalStars": 80,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "birthday-candle",
+      "name": "Birthday Candle",
+      "image": "/gifts/bdaycandle.jpg",
+      "rarity": "common",
+      "internalStars": 78,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "desk-calendar",
+      "name": "Desk Calendar",
+      "image": "/gifts/deskcalendar.jpg",
+      "rarity": "common",
+      "internalStars": 76,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "easter-egg",
+      "name": "Easter Egg",
+      "image": "/gifts/easteregg.jpg",
+      "rarity": "common",
+      "internalStars": 74,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "flying-broom",
+      "name": "Flying Broom",
+      "image": "/gifts/flyingbroom.jpg",
+      "rarity": "common",
+      "internalStars": 72,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "hex-pot",
+      "name": "Hex Pot",
+      "image": "/gifts/hexpot.jpg",
+      "rarity": "common",
+      "internalStars": 70,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "homemade-cake",
+      "name": "Homemade Cake",
+      "image": "/gifts/homemadecake.jpg",
+      "rarity": "common",
+      "internalStars": 68,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "hypno-lollipop",
+      "name": "Hypno Lollipop",
+      "image": "/gifts/hypnolollipop.jpg",
+      "rarity": "common",
+      "internalStars": 66,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "jack-in-the-box",
+      "name": "Jack in the Box",
+      "image": "/gifts/jackinthebox.jpg",
+      "rarity": "common",
+      "internalStars": 64,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "jelly-bunny",
+      "name": "Jelly Bunny",
+      "image": "/gifts/jellybunny.jpg",
+      "rarity": "common",
+      "internalStars": 62,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "jester-hat",
+      "name": "Jester Hat",
+      "image": "/gifts/jesterhat.jpg",
+      "rarity": "common",
+      "internalStars": 60,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "lol-pop",
+      "name": "Lol Pop",
+      "image": "/gifts/lolpop.jpg",
+      "rarity": "common",
+      "internalStars": 58,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "mad-pumpkin",
+      "name": "Mad Pumpkin",
+      "image": "/gifts/madpumpkin.jpg",
+      "rarity": "common",
+      "internalStars": 56,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "sakura-flower",
+      "name": "Sakura Flower",
+      "image": "/gifts/sakuraflower.jpg",
+      "rarity": "common",
+      "internalStars": 54,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "santa-hat",
+      "name": "Santa Hat",
+      "image": "/gifts/santahat.jpg",
+      "rarity": "common",
+      "internalStars": 52,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "sharp-tongue",
+      "name": "Sharp Tongue",
+      "image": "/gifts/sharptongue.jpg",
+      "rarity": "common",
+      "internalStars": 50,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "snow-mitten",
+      "name": "Snow Mitten",
+      "image": "/gifts/snowmitten.jpg",
+      "rarity": "common",
+      "internalStars": 48,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "spiced-wine",
+      "name": "Spiced Wine",
+      "image": "/gifts/spicedwine.jpg",
+      "rarity": "common",
+      "internalStars": 46,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "spy-agaric",
+      "name": "Spy Agaric",
+      "image": "/gifts/spyagaric.jpg",
+      "rarity": "common",
+      "internalStars": 44,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "star-notepad",
+      "name": "Star Notepad",
+      "image": "/gifts/starnotepad.jpg",
+      "rarity": "common",
+      "internalStars": 42,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "hanging-star",
+      "name": "Hanging Star",
+      "image": "/gifts/hangingstar.jpg",
+      "rarity": "common",
+      "internalStars": 40,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "voodoo-doll",
+      "name": "Voodoo Doll",
+      "image": "/gifts/voodoodoll.jpg",
+      "rarity": "common",
+      "internalStars": 38,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    },
+    {
+      "id": "witch-hat",
+      "name": "Witch Hat",
+      "image": "/gifts/witchhat.jpg",
+      "rarity": "common",
+      "internalStars": 36,
+      "marketId": null,
+      "telegramStarCount": null,
+      "source": "GiftCatalog (YUST777/GiftCatalog)"
+    }
+  ]
+}

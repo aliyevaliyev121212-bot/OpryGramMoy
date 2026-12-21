@@ -92,4 +92,5 @@ print("Firebase and push are disabled for this local test build; notifications w
 PY
 
 python3 "$ROOT/scripts/disable-firebase-dev.py"
+python3 "$ROOT/scripts/debrand-client.py"
 python3 "$ROOT/scripts/apply-oprygram-branding.py"

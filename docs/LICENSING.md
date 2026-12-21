@@ -21,6 +21,12 @@ OpryGram currently integrates two separately licensed upstream projects as pinne
 
 New OpryGram code must have an explicit license before public distribution. Do not assume that the backend's Apache-2.0 license applies to the Android client, or that the Android client's GPL-2.0 automatically applies to independent backend code.
 
+## Bundled design & catalog assets
+
+- `assets/nft/*.svg` and `assets/stars/*.svg`: original editable vector icons reused from the OpryUp/OpryGram design packs (not blockchain NFTs and not Telegram-owned artwork).
+- `assets/gifts/*.jpg`: gift preview images sourced from `YUST777/GiftCatalog` (keep attribution and re-verify license terms before commercial distribution).
+- `catalog/gifts.json`: internal OpryGram catalog pricing metadata (`internalStars` are internal values, not official Telegram prices).
+
 ## Release checklist
 
 Before publishing an APK or server release:

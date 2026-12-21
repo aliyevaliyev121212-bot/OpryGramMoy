@@ -1,0 +1,49 @@
+# Example Caddy HTTPS reverse-proxy configuration for OpryGram (gramsrv).
+# Replace example.com with your real domain.
+#
+# IMPORTANT:
+# - Raw MTProto TCP (default port 2398) does NOT go through HTTP/Caddy.
+#   Expose port 2398 directly (or via TCP load balancer) to Android clients.
+# - Keep telesrv-admin (port 2600) restricted to your VPN / private IP allowlist.
+# - Configure TELESRV_TRUSTED_PROXY_CIDRS in gramsrv's .env so rate limits see real client IPs.
+
+# Public links / web / WebSocket endpoint
+oprygram.example.com {
+    encode gzip zstd
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:2401 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
+
+# Private OWNER / ADMIN console (telesrv-admin) — restrict access!
+admin.oprygram.example.com {
+    encode gzip zstd
+
+    @blocked not remote_ip 127.0.0.1/32 10.0.0.0/8 100.64.0.0/10 192.168.0.0/16
+    respond @blocked "Forbidden" 403
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "same-origin"
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:2600 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

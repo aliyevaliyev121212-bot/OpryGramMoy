@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+  <title>OPRYUP Lucky Chest</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fbbf24" stop-opacity=".42"/><stop offset="1" stop-color="#92400e" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="91" fill="url(#glow)"/>
+  <circle cx="100" cy="100" r="76" fill="#171326" stroke="#fbbf24" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="url(#bg)" stroke="#fff4d6" stroke-opacity=".85" stroke-width="3" stroke-linejoin="round" filter="url(#shadow)">
+    <path d="M35 78 Q35 50 63 50 H137 Q165 50 165 78 V145 H35 Z"/><path d="M35 88 H165 V112 H35 Z"/><path d="M88 88 H112 V119 H88 Z"/><path d="M49 50 Q49 28 72 28 H128 Q151 28 151 50" fill="none" stroke="#fff0b3" stroke-width="8"/>
+  </g>
+  <g fill="#fff" opacity=".9"><circle cx="43" cy="42" r="3"/><circle cx="158" cy="42" r="2.5"/><circle cx="160" cy="157" r="3"/><path d="M32 112 l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/></g>
+</svg>

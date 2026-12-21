@@ -51,3 +51,11 @@ Write-Host "Firebase and push are disabled for this local test build; notificati
 $patcher = Join-Path $root "scripts/disable-firebase-dev.py"
 python $patcher
 if ($LASTEXITCODE -ne 0) { throw "Firebase development patch failed." }
+
+$debrander = Join-Path $root "scripts/debrand-client.py"
+python $debrander
+if ($LASTEXITCODE -ne 0) { throw "Client debranding patch failed." }
+
+$brander = Join-Path $root "scripts/apply-oprygram-branding.py"
+python $brander
+if ($LASTEXITCODE -ne 0) { throw "OpryGram branding patch failed." }
