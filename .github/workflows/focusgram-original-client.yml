@@ -66,13 +66,14 @@ jobs:
         working-directory: android/gramsrv-telegram
         run: |
           keytool -genkeypair -v \
-            -keystore TMessagesProj/config/release.keystore \
+            -keystore TMessagesProj/config/focusgram-build.keystore \
             -storetype JKS \
             -storepass focusgram-build \
             -keypass focusgram-build \
             -alias focusgram \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=FocusGram, O=FocusGram"
+          cp TMessagesProj/config/focusgram-build.keystore TMessagesProj/config/release.keystore
 
       - name: Build original client release APK
         working-directory: android/gramsrv-telegram
