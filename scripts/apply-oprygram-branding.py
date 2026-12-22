@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Apply OpryGram app display name and launcher icon to the pinned Android client."""
+"""Apply FocusGram app display name and launcher icon to the pinned Android client."""
 from pathlib import Path
+import shutil
 import re
 
 root = Path(__file__).resolve().parents[1]
 client = root / "android" / "gramsrv-telegram"
 res = client / "TMessagesProj" / "src" / "main" / "res"
 manifest = client / "TMessagesProj" / "src" / "main" / "AndroidManifest.xml"
-drawable = res / "drawable" / "oprygram_launcher.xml"
+icon_source = root / "assets" / "focusgram-icon.png"
+drawable = res / "drawable-nodpi" / "focusgram_launcher.png"
 
 if not manifest.is_file():
     raise SystemExit(f"Android manifest not found: {manifest}. Initialize submodules first.")
@@ -22,7 +24,7 @@ for strings in string_files:
     for key in ("AppName", "AppNameBeta"):
         pattern = rf'(<string\s+name="{key}"(?:\s+[^>]*)?>)(.*?)(</string>)'
         updated, count = re.subn(
-            pattern, rf'\g<1>OpryGram\g<3>', content, count=1, flags=re.DOTALL
+            pattern, rf'\g<1>FocusGram\g<3>', content, count=1, flags=re.DOTALL
         )
         if count:
             content = updated
@@ -30,19 +32,11 @@ for strings in string_files:
     if changed:
         strings.write_text(content, encoding="utf-8")
 
-# Monochrome black tile with a centered white O mark.
+# Use the user-provided FocusGram artwork as the launcher icon.
+if not icon_source.is_file():
+    raise SystemExit(f"FocusGram icon source not found: {icon_source}")
 drawable.parent.mkdir(parents=True, exist_ok=True)
-drawable.write_text("""<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path android:fillColor="#101010" android:pathData="M0,0h108v108h-108z"/>
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
-        android:pathData="M54,20a34,34 0,1 0,0 68a34,34 0,1 0,0 -68 M54,33a21,21 0,1 1,0 42a21,21 0,1 1,0 -42"/>
-</vector>
-""", encoding="utf-8")
+shutil.copy2(icon_source, drawable)
 
 manifest_text = manifest.read_text(encoding="utf-8")
 alias = re.search(
@@ -55,7 +49,7 @@ if not alias:
 block = alias.group(0)
 for attr in ("icon", "roundIcon"):
     pattern = rf'android:{attr}="[^"]*"'
-    replacement = f'android:{attr}="@drawable/oprygram_launcher"'
+    replacement = f'android:{attr}="@drawable/focusgram_launcher"'
     if re.search(pattern, block):
         block = re.sub(pattern, replacement, block, count=1)
     else:
@@ -67,5 +61,5 @@ manifest.write_text(
     encoding="utf-8",
 )
 
-print(f"OpryGram app name applied to {len(string_files)} locale resource files.")
-print("OpryGram launcher icon applied.")
+print(f"FocusGram app name applied to {len(string_files)} locale resource files.")
+print("FocusGram launcher icon applied.")
