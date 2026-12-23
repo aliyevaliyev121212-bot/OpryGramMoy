@@ -125,7 +125,7 @@ def patch_production_rsa(path: Path, pem_file: str, fingerprint: str) -> None:
         r'-----END RSA PUBLIC KEY-----"\);\s*'
         r'serverPublicKeysFingerprints\.push_back\(0x[0-9a-fA-F]+\);'
     )
-    updated, count = re.subn(pattern, cpp_block, text, count=1, flags=re.DOTALL)
+    updated, count = re.subn(pattern, lambda _m: cpp_block, text, count=1, flags=re.DOTALL)
     if count != 1:
         raise SystemExit(f"Could not safely patch RSA key block in {path} (matches={count}).")
     path.write_text(updated, encoding="utf-8")
