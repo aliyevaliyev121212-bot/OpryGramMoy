@@ -1,8 +1,8 @@
-# OpryGram architecture (planned)
+# FocusGram architecture (planned)
 
 ## Target shape
 
-- **Android app:** native Android client under `android/gramsrv-telegram`, customized to application ID `com.oprygram.messenger`.
+- **Android app:** native Android client under `android/gramsrv-telegram`, customized to application ID `com.focusgram.messenger`.
 - **Backend:** self-hosted Go MTProto service under `backend/gramsrv`.
 - **Operations:** private development deployment first, with separate test and production configuration.
 

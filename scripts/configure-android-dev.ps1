@@ -41,10 +41,10 @@ $appHashReplacement = 'public static String APP_HASH = "' + $appHash + '";'
 Replace-OneRegex $connections 'TcpAddress\("10\.172\.61\.102",\s*2398,\s*TcpAddressFlagStatic,\s*""\)' $bootstrapReplacement "bootstrap DC address"
 Replace-OneRegex $buildVars 'public static int APP_ID = [0-9]+;' "public static int APP_ID = $appId;" "application ID"
 Replace-OneRegex $buildVars 'public static String APP_HASH = "[^"]*";' $appHashReplacement "application hash"
-Replace-OneRegex $gradleProps '^APP_PACKAGE=.*$' 'APP_PACKAGE=com.oprygram.messenger' "Android application package"
+Replace-OneRegex $gradleProps '^APP_PACKAGE=.*$' 'APP_PACKAGE=com.focusgram.messenger' "Android application package"
 Replace-OneRegex $appGradle 'applicationIdSuffix "\.beta"' 'applicationIdSuffix ".debug"' "debug application ID suffix"
 
-Write-Host "Applied local OpryGram development settings."
+Write-Host "Applied local FocusGram development settings."
 Write-Host "Bootstrap endpoint and app credentials were not printed."
 Write-Host "Firebase and push are disabled for this local test build; notifications will not work yet."
 
@@ -58,8 +58,12 @@ if ($LASTEXITCODE -ne 0) { throw "Client debranding patch failed." }
 
 $brander = Join-Path $root "scripts/apply-oprygram-branding.py"
 python $brander
-if ($LASTEXITCODE -ne 0) { throw "OpryGram branding patch failed." }
+if ($LASTEXITCODE -ne 0) { throw "FocusGram branding patch failed." }
 
 $features = Join-Path $root "scripts/patch-android-features.py"
 python $features
-if ($LASTEXITCODE -ne 0) { throw "OpryGram Android features patch failed." }
+if ($LASTEXITCODE -ne 0) { throw "FocusGram Android features patch failed." }
+
+$serverSelector = Join-Path $root "scripts/patch-server-selector.py"
+python $serverSelector
+if ($LASTEXITCODE -ne 0) { throw "FocusGram server selector patch failed." }

@@ -1,6 +1,6 @@
-# OpryGram
+# FocusGram
 
-OpryGram is an independent Android messenger project.
+FocusGram is an independent Android messenger project.
 
 ## Current status
 
@@ -8,7 +8,7 @@ This repository is being bootstrapped. It does not yet contain a working Android
 
 ## Planned direction
 
-- Android client with application ID `com.oprygram.messenger`
+- Android client with application ID `com.focusgram.messenger`
 - Self-hosted messaging backend based on gramsrv, subject to compatibility and license review
 - Minimalist Telegram-like interface
 - Core chats, groups, channels, and media

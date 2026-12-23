@@ -85,7 +85,7 @@ def patch_build_vars(path: Path) -> None:
     text = replace_one(
         text,
         r'"org\.telegram\.messenger\.beta"\.equals\(ApplicationLoader\.applicationContext\.getPackageName\(\)\)',
-        '"com.oprygram.messenger.debug".equals(ApplicationLoader.applicationContext.getPackageName())',
+        '"com.focusgram.messenger.debug".equals(ApplicationLoader.applicationContext.getPackageName())',
         "isBetaApp package check",
     )
 

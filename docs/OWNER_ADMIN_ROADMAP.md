@@ -1,4 +1,4 @@
-# OpryGram control panels roadmap
+# FocusGram control panels roadmap
 
 This document defines the planned OWNER and ADMIN control surfaces. These are roadmap items, not claims that the features already exist in the current APK.
 
@@ -65,8 +65,8 @@ The pinned gramsrv backend already contains a separate web console at `cmd/teles
 
 The console authenticates through its own session and enforces permissions on the server. Its frontend also hides inaccessible sections, but the backend remains the security boundary.
 
-This is an upstream telesrv administration console, not yet an OpryGram-branded OWNER/ADMIN panel. It must be reviewed, adapted, configured and tested before being exposed. Keep it on a private management network, use strong unique secrets, and never embed admin credentials in the Android APK.
+This is an upstream telesrv administration console, not yet an FocusGram-branded OWNER/ADMIN panel. It must be reviewed, adapted, configured and tested before being exposed. Keep it on a private management network, use strong unique secrets, and never embed admin credentials in the Android APK.
 
 ## Current implementation status
 
-The first Android debug build is still being prepared. No OpryGram-branded control panel has been integrated or verified yet. The pinned backend does, however, provide a substantial existing admin-console foundation, so the next implementation step should adapt and securely deploy that console rather than build a second panel from scratch. The initial APK remains a client/build milestone only.
+The first Android debug build is still being prepared. No FocusGram-branded control panel has been integrated or verified yet. The pinned backend does, however, provide a substantial existing admin-console foundation, so the next implementation step should adapt and securely deploy that console rather than build a second panel from scratch. The initial APK remains a client/build milestone only.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Generates a release PKCS12 keystore (outside git) and uploads Android signing
-# secrets + optional SERVER_URL to GitHub Actions for OpryGramMoy.
+# secrets + optional SERVER_URL to GitHub Actions for FocusGramMoy.
 #
 # Usage:
 #   bash scripts/setup-release-secrets.sh [https://api.your-domain.com]
@@ -39,14 +39,14 @@ if command -v keytool >/dev/null; then
     -validity 10000 \
     -storepass "$KEYSTORE_PASSWORD" \
     -keypass "$KEY_PASSWORD" \
-    -dname "CN=OpryGram, O=OpryGram, C=US"
+    -dname "CN=FocusGram, O=FocusGram, C=US"
 elif command -v openssl >/dev/null; then
   TMP_KEY="$(mktemp)"
   TMP_CERT="$(mktemp)"
   trap 'rm -f "$TMP_KEY" "$TMP_CERT"' EXIT
   openssl req -x509 -newkey rsa:2048 -nodes \
     -keyout "$TMP_KEY" -out "$TMP_CERT" -days 10000 \
-    -subj "/CN=OpryGram/O=OpryGram/C=US"
+    -subj "/CN=FocusGram/O=FocusGram/C=US"
   openssl pkcs12 -export \
     -in "$TMP_CERT" -inkey "$TMP_KEY" \
     -name "$KEY_ALIAS" -out "$KEYSTORE_PATH" \

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Integrate OpryGram assets (gifts catalog, stars & NFT SVGs) and native Java
-helpers (NftOrbitView, OpryGramCatalog, OpryGramFonts) into android/gramsrv-telegram.
+"""Integrate FocusGram assets (gifts catalog, stars & NFT SVGs) and native Java
+helpers (NftOrbitView, FocusGramCatalog, FocusGramFonts) into android/gramsrv-telegram.
 
 Safe to re-run (idempotent). Does not commit inside the submodule.
 """
@@ -10,10 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = Path(os.environ.get("OPRYGRAM_CLIENT_DIR", str(ROOT / "android" / "gramsrv-telegram")))
-ASSETS_DST = CLIENT / "TMessagesProj" / "src" / "main" / "assets" / "oprygram"
-JAVA_DST = CLIENT / "TMessagesProj" / "src" / "main" / "java" / "com" / "oprygram" / "ui"
+ASSETS_DST = CLIENT / "TMessagesProj" / "src" / "main" / "assets" / "focusgram"
+JAVA_DST = CLIENT / "TMessagesProj" / "src" / "main" / "java" / "com" / "focusgram" / "ui"
 
-NFT_ORBIT_JAVA = r'''package com.oprygram.ui;
+NFT_ORBIT_JAVA = r'''package com.focusgram.ui;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -171,7 +171,7 @@ public class NftOrbitView extends View {
 }
 '''
 
-CATALOG_JAVA = r'''package com.oprygram.ui;
+CATALOG_JAVA = r'''package com.focusgram.ui;
 
 import android.content.Context;
 import android.graphics.Color;
@@ -187,10 +187,10 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Loads the bundled OpryGram gifts catalog (assets/oprygram/gifts.json) and NFT metadata.
- * Internal prices are OpryGram values; live balances and ownership remain server-authoritative.
+ * Loads the bundled FocusGram gifts catalog (assets/focusgram/gifts.json) and NFT metadata.
+ * Internal prices are FocusGram values; live balances and ownership remain server-authoritative.
  */
-public final class OpryGramCatalog {
+public final class FocusGramCatalog {
     public static final class GiftEntry {
         public final String id;
         public final String name;
@@ -220,19 +220,19 @@ public final class OpryGramCatalog {
 
     private static volatile List<GiftEntry> cached;
 
-    private OpryGramCatalog() {}
+    private FocusGramCatalog() {}
 
     public static List<GiftEntry> loadGifts(Context context) {
         List<GiftEntry> current = cached;
         if (current != null) {
             return current;
         }
-        synchronized (OpryGramCatalog.class) {
+        synchronized (FocusGramCatalog.class) {
             if (cached != null) {
                 return cached;
             }
             List<GiftEntry> result = new ArrayList<>();
-            try (InputStream in = context.getAssets().open("oprygram/gifts.json")) {
+            try (InputStream in = context.getAssets().open("focusgram/gifts.json")) {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 byte[] buf = new byte[4096];
                 int n;
@@ -249,7 +249,7 @@ public final class OpryGramCatalog {
                         result.add(new GiftEntry(
                             item.optString("id", ""),
                             item.optString("name", "Gift"),
-                            "oprygram/" + image,
+                            "focusgram/" + image,
                             item.optString("rarity", "common"),
                             item.optInt("internalStars", 0)
                         ));
@@ -265,32 +265,32 @@ public final class OpryGramCatalog {
 }
 '''
 
-FONTS_JAVA = r'''package com.oprygram.ui;
+FONTS_JAVA = r'''package com.focusgram.ui;
 
 import android.content.Context;
 import android.graphics.Typeface;
 
 /**
- * Provides OpryGram's expressive display typeface (Damon Salvatore gothic-serif feel).
- * Loads assets/fonts/oprygram_display.ttf when bundled, otherwise falls back safely
+ * Provides FocusGram's expressive display typeface (Damon Salvatore gothic-serif feel).
+ * Loads assets/fonts/focusgram_display.ttf when bundled, otherwise falls back safely
  * to the platform SERIF italic typeface without relying on external downloads.
  */
-public final class OpryGramFonts {
+public final class FocusGramFonts {
     private static volatile Typeface displayCache;
 
-    private OpryGramFonts() {}
+    private FocusGramFonts() {}
 
     public static Typeface display(Context context) {
         Typeface tf = displayCache;
         if (tf != null) {
             return tf;
         }
-        synchronized (OpryGramFonts.class) {
+        synchronized (FocusGramFonts.class) {
             if (displayCache != null) {
                 return displayCache;
             }
             try {
-                displayCache = Typeface.createFromAsset(context.getAssets(), "fonts/oprygram_display.ttf");
+                displayCache = Typeface.createFromAsset(context.getAssets(), "fonts/focusgram_display.ttf");
             } catch (Exception ignored) {
                 displayCache = Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC);
             }
@@ -317,7 +317,7 @@ def main() -> None:
     if not (CLIENT / "TMessagesProj" / "src" / "main").is_dir():
         raise SystemExit(f"Android client source missing at {CLIENT}. Initialize submodules first.")
 
-    # Copy OpryGram assets
+    # Copy FocusGram assets
     ASSETS_DST.mkdir(parents=True, exist_ok=True)
     n_nft = copy_tree_files(ROOT / "assets" / "nft", ASSETS_DST / "nft", "*.svg")
     n_stars = copy_tree_files(ROOT / "assets" / "stars", ASSETS_DST / "stars", "*.svg")
@@ -329,10 +329,10 @@ def main() -> None:
     # Write Java UI helpers
     JAVA_DST.mkdir(parents=True, exist_ok=True)
     (JAVA_DST / "NftOrbitView.java").write_text(NFT_ORBIT_JAVA, encoding="utf-8")
-    (JAVA_DST / "OpryGramCatalog.java").write_text(CATALOG_JAVA, encoding="utf-8")
-    (JAVA_DST / "OpryGramFonts.java").write_text(FONTS_JAVA, encoding="utf-8")
+    (JAVA_DST / "FocusGramCatalog.java").write_text(CATALOG_JAVA, encoding="utf-8")
+    (JAVA_DST / "FocusGramFonts.java").write_text(FONTS_JAVA, encoding="utf-8")
 
-    print(f"Integrated OpryGram Android assets (gifts={n_gifts}, nft={n_nft}, stars={n_stars}) and UI helpers.")
+    print(f"Integrated FocusGram Android assets (gifts={n_gifts}, nft={n_nft}, stars={n_stars}) and UI helpers.")
 
 
 if __name__ == "__main__":

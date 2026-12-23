@@ -15,9 +15,9 @@ for path in (gradle, app_loader, base_loader):
 g = gradle.read_text(encoding="utf-8")
 plugin_line = "apply plugin: 'com.google.gms.google-services'"
 if plugin_line in g:
-    g = g.replace(plugin_line, "// OpryGram local development: Firebase/Google Services disabled.", 1)
+    g = g.replace(plugin_line, "// FocusGram local development: Firebase/Google Services disabled.", 1)
     gradle.write_text(g, encoding="utf-8")
-elif "OpryGram local development: Firebase/Google Services disabled." not in g:
+elif "FocusGram local development: Firebase/Google Services disabled." not in g:
     raise SystemExit("Could not safely locate Google Services plugin line in app Gradle file.")
 
 base_java = base_loader.read_text(encoding="utf-8")
@@ -46,7 +46,7 @@ if marker not in java:
 
             @Override
             public String getLogTitle() {
-                return "OpryGram development build (push disabled)";
+                return "FocusGram development build (push disabled)";
             }
 
             @Override
@@ -70,4 +70,4 @@ if firebase.exists():
     firebase.unlink()
 
 print("Firebase/Google Services disabled for this local development checkout.")
-print("Push notifications will not work in this build; configure OpryGram-owned push later.")
+print("Push notifications will not work in this build; configure FocusGram-owned push later.")

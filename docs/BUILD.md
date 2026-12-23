@@ -1,6 +1,6 @@
 # Build prerequisites
 
-This repository is currently a source-integration workspace. A distributable OpryGram APK is not ready.
+This repository is currently a source-integration workspace. A distributable FocusGram APK is not ready.
 
 ## Android client baseline
 
@@ -15,16 +15,16 @@ The pinned Android source currently declares:
 
 Use a compatible Android Studio installation or JDK 17 with the Android command-line tools. The native build is large and requires substantial disk space and memory.
 
-## Before attempting an OpryGram build
+## Before attempting an FocusGram build
 
 1. Initialize submodules with `git submodule update --init --recursive`.
 2. Replace the upstream package ID and all Telegram branding/configuration.
 3. Use the private-server app metadata from the local helper; for the pinned server, API ID `4` is recognized as Android and the app hash is not validated by the current `auth.sendCode` handler.
-4. Configure OpryGram-owned Firebase/push credentials, or disable those integrations for the first development build.
+4. Configure FocusGram-owned Firebase/push credentials, or disable those integrations for the first development build.
 5. Patch the client to use the private test server endpoint and its matching public RSA key.
 6. Use a development-only signing key. Never publish with the upstream dummy keystore or credentials.
 
-The upstream project contains Telegram-specific defaults, so an unmodified APK is not an OpryGram build and must not be distributed under the OpryGram name.
+The upstream project contains Telegram-specific defaults, so an unmodified APK is not an FocusGram build and must not be distributed under the FocusGram name.
 
 ## Apply local development settings
 

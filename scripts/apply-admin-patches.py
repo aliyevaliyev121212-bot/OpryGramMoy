@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Apply OpryGram adaptations on top of the pinned backend/gramsrv cmd/telesrv-admin:
+"""Apply FocusGram adaptations on top of the pinned backend/gramsrv cmd/telesrv-admin:
 
 1. Real server-side bulk gift / NFT grant endpoint:
      POST /api/actions/give-gift-all  (gated by permissionGiftsManage)
    Uses the existing readStore Postgres pool to list eligible real users
    (non-bot, non-deleted, non-system) and delivers through gramsrv's existing
    atomic/idempotent /v1/gifts/give API with deterministic command IDs.
-2. Full OpryGram rebranding of cmd/telesrv-admin/web (index.html, LoginPage,
+2. Full FocusGram rebranding of cmd/telesrv-admin/web (index.html, LoginPage,
    Layout, en/zh/ru i18n, vector logo).
 3. Clear OWNER vs ADMIN separation in the UI:
    - Role badge (OWNER / ADMIN) in topbar derived from session permissions
@@ -332,7 +332,7 @@ func TestGiveGiftAllDryRunAndExecute(t *testing.T) {
 
 	// Confirmed run calls upstream once per eligible user with unique command IDs.
 	execReq := httptest.NewRequest(http.MethodPost, "/api/actions/give-gift-all",
-		bytes.NewBufferString(`{"gift_id":"42","reason":"launch","upgrade":true,"message":"Welcome to OpryGram","confirm":true,"command_id":"exec-test-1"}`))
+		bytes.NewBufferString(`{"gift_id":"42","reason":"launch","upgrade":true,"message":"Welcome to FocusGram","confirm":true,"command_id":"exec-test-1"}`))
 	execReq.Header.Set("Content-Type", "application/json")
 	execRec := httptest.NewRecorder()
 	s.handleGiveGiftAllAPI(execRec, execReq)
@@ -406,11 +406,11 @@ def patch_go_backend() -> None:
 
 def patch_web_ui() -> None:
     # 1. Vector logo
-    star_svg = ROOT / "assets" / "stars" / "golden-star.svg"
-    if star_svg.is_file():
+    brand_icon = ROOT / "assets" / "focusgram-icon.png"
+    if brand_icon.is_file():
         pub = WEB_DIR / "public"
         pub.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(star_svg, pub / "oprygram-logo.svg")
+        shutil.copy2(brand_icon, pub / "focusgram-logo.png")
 
     # 2. index.html branding
     patch_file(
@@ -418,8 +418,13 @@ def patch_web_ui() -> None:
         [
             (
                 "<title>telesrv admin</title>",
-                "<title>OpryGram Owner / Admin</title>",
+                "<title>FocusGram Owner / Admin</title>",
                 "HTML title",
+            ),
+            (
+                "</head>",
+                '<link rel="icon" type="image/png" href="/focusgram-logo.png" /></head>',
+                "HTML favicon",
             ),
         ],
     )
@@ -430,7 +435,7 @@ def patch_web_ui() -> None:
         [
             (
                 "<strong>telesrv</strong>",
-                "<strong>OpryGram</strong>",
+                '<strong><img src="/focusgram-logo.png" alt="" style={{ width: 28, height: 28, objectFit: "cover", borderRadius: 7, verticalAlign: "middle", marginRight: 8 }} />FocusGram</strong>',
                 "LoginPage brand heading",
             ),
         ],
@@ -439,10 +444,14 @@ def patch_web_ui() -> None:
     # 4. Layout.tsx branding + OWNER/ADMIN role badge in topbar
     layout_path = WEB_DIR / "src" / "components" / "Layout.tsx"
     layout_text = layout_path.read_text(encoding="utf-8")
-    layout_text = layout_text.replace("<strong>telesrv</strong>", "<strong>OpryGram</strong>", 1)
+    layout_text = layout_text.replace(
+        "<strong>telesrv</strong>",
+        '<strong><img src="/focusgram-logo.png" alt="" style={{ width: 28, height: 28, objectFit: "cover", borderRadius: 7, verticalAlign: "middle", marginRight: 8 }} />FocusGram</strong>',
+        1,
+    )
     layout_text = layout_text.replace(
         'const brandName = identity?.name?.trim() || "telesrv";',
-        'const brandName = identity?.name?.trim() || "OpryGram";',
+        'const brandName = "FocusGram";',
         1,
     )
     if "const roleLabel =" not in layout_text:
@@ -470,13 +479,13 @@ def patch_web_ui() -> None:
     i18n_text = i18n_path.read_text(encoding="utf-8")
     i18n_text = (
         i18n_text
-        .replace('"app.title": "telesrv admin"', '"app.title": "OpryGram Owner / Admin"')
-        .replace('"app.title": "telesrv 管理后台"', '"app.title": "OpryGram 管理后台"')
-        .replace("777000 (Telesrv)", "777000 (OpryGram)")
-        .replace("777000（Telesrv）", "777000（OpryGram）")
-        .replace("next telesrv restart", "next OpryGram restart")
-        .replace("перезапуска telesrv", "перезапуска OpryGram")
-        .replace("telesrv 重启后生效", "OpryGram 重启后生效")
+        .replace('"app.title": "telesrv admin"', '"app.title": "FocusGram Owner / Admin"')
+        .replace('"app.title": "telesrv 管理后台"', '"app.title": "FocusGram 管理后台"')
+        .replace("777000 (Telesrv)", "777000 (FocusGram)")
+        .replace("777000（Telesrv）", "777000（FocusGram）")
+        .replace("next telesrv restart", "next FocusGram restart")
+        .replace("перезапуска telesrv", "перезапуска FocusGram")
+        .replace("telesrv 重启后生效", "FocusGram 重启后生效")
     )
     i18n_path.write_text(i18n_text, encoding="utf-8")
     print("Rebranded web/src/i18n.tsx")
@@ -648,7 +657,7 @@ def main() -> None:
         raise SystemExit(f"cmd/telesrv-admin not found at {ADMIN_DIR}. Initialize backend/gramsrv submodule first.")
     patch_go_backend()
     patch_web_ui()
-    print("OpryGram admin patches applied successfully.")
+    print("FocusGram admin patches applied successfully.")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Upstream source audit
 
-This document records the upstreams selected for evaluation. Revisions are pinned as Git submodules so OpryGram can update them deliberately instead of silently tracking moving branches.
+This document records the upstreams selected for evaluation. Revisions are pinned as Git submodules so FocusGram can update them deliberately instead of silently tracking moving branches.
 
 ## Backend: gramsrv
 
@@ -20,7 +20,7 @@ The upstream README describes a Go MTProto server and says stock Telegram client
 - License reported by GitHub: GPL-2.0; inspect the checked-in LICENSE before distribution.
 - Role: candidate Android client base.
 
-The checked-in `BuildVars.java` currently contains Telegram's public application ID/hash and Telegram store/auth identifiers. OpryGram must not ship with those settings. Obtain and configure its own API credentials and replace all branding, package IDs, Firebase/push configuration, signing material, and store links as applicable.
+The checked-in `BuildVars.java` currently contains Telegram's public application ID/hash and Telegram store/auth identifiers. FocusGram must not ship with those settings. Obtain and configure its own API credentials and replace all branding, package IDs, Firebase/push configuration, signing material, and store links as applicable.
 
 ## Feature reference: exteraGram
 
@@ -36,7 +36,7 @@ Do not copy exteraGram code into the GPL-2.0 client until license compatibility 
 Use:
 
 ```bash
-git clone --recurse-submodules https://github.com/aliyevaliyev121212-bot/OpryGramMoy.git
+git clone --recurse-submodules https://github.com/aliyevaliyev121212-bot/FocusGramMoy.git
 ```
 
 To initialize submodules after a normal clone:

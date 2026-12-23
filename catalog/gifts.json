@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Внутренние цены OpryGram. Реальные Telegram ID/star_count не используются без синхронизации.",
+  "note": "Внутренние цены FocusGram. Реальные Telegram ID/star_count не используются без синхронизации.",
   "gifts": [
     {
       "id": "plush-pepe",

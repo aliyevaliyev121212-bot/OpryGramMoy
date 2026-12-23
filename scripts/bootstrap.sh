@@ -17,6 +17,6 @@ test -f android/gramsrv-telegram/gradlew || {
   exit 1
 }
 
-echo "OpryGram upstream sources are ready."
+echo "FocusGram upstream sources are ready."
 echo "Backend: backend/gramsrv"
 echo "Android base: android/gramsrv-telegram"

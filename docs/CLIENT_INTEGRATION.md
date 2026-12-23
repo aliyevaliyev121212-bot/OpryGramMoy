@@ -2,14 +2,14 @@
 
 ## Current candidate
 
-The initial Android source base is `android/gramsrv-telegram`. It remains a Telegram-derived Android project. The local setup script now changes the Android launcher/display name strings (`AppName` and `AppNameBeta`) to `OpryGram`; launcher artwork and deeper Telegram-specific identity integrations still require replacement.
+The initial Android source base is `android/gramsrv-telegram`. It remains a Telegram-derived Android project. The local setup script now changes the Android launcher/display name strings (`AppName` and `AppNameBeta`) to `FocusGram`; launcher artwork and deeper Telegram-specific identity integrations still require replacement.
 
 The pinned source contains Telegram-specific defaults:
 
 - `BuildVars.java` uses Telegram's application ID/hash and Telegram store/auth identifiers.
 - Root `gradle.properties` defaults `APP_PACKAGE` to `org.telegram.messenger`.
 - The debug application variant adds the `.beta` suffix.
-- `ConnectionsManager.cpp::initDatacenters()` bootstraps DC 2 at `10.172.61.102:2398`, a private-network address that must be replaced for the OpryGram deployment.
+- `ConnectionsManager.cpp::initDatacenters()` bootstraps DC 2 at `10.172.61.102:2398`, a private-network address that must be replaced for the FocusGram deployment.
 - The source search found no literal `gramsrv` references, so compatibility must be tested rather than assumed.
 
 ## Positive compatibility finding
@@ -20,13 +20,13 @@ Do not reuse the development key for production. Generate and protect a separate
 
 ## Required identity changes
 
-- Application ID: `com.oprygram.messenger` for release; use a clearly separated debug suffix if needed.
-- App display name: the local setup script sets `AppName` and `AppNameBeta` to `OpryGram`. Launcher artwork is not yet replaced.
+- Application ID: `com.focusgram.messenger` for release; use a clearly separated debug suffix if needed.
+- App display name: the local setup script sets `AppName` and `AppNameBeta` to `FocusGram`. Launcher artwork is not yet replaced.
 - Replace Telegram logos, names, store links, deep links, update endpoints, and support contacts.
-- Generate OpryGram signing keys outside the repository. Do not use the upstream dummy keystore.
-- Configure OpryGram-owned Firebase/push services or explicitly disable unsupported push flows.
+- Generate FocusGram signing keys outside the repository. Do not use the upstream dummy keystore.
+- Configure FocusGram-owned Firebase/push services or explicitly disable unsupported push flows.
 - For the pinned gramsrv revision, API ID `4` is classified as Android and `auth.sendCode` records the API ID without validating the app hash; the local helper therefore uses ID `4` plus a clearly marked development hash. Recheck this behavior if the server revision changes. Never ship the upstream Telegram app hash or its Google/Firebase credentials.
-- Disable Telegram-only passkey, billing, store, and OAuth integrations until they have OpryGram-owned configuration.
+- Disable Telegram-only passkey, billing, store, and OAuth integrations until they have FocusGram-owned configuration.
 
 ## Private-server connectivity
 
@@ -34,7 +34,7 @@ The pinned gramsrv README says stock Telegram clients need a private-server endp
 
 Required work:
 
-1. Replace `10.172.61.102:2398` in `TMessagesProj/jni/tgnet/ConnectionsManager.cpp::initDatacenters()` with the actual OpryGram test-server host and MTProto port.
+1. Replace `10.172.61.102:2398` in `TMessagesProj/jni/tgnet/ConnectionsManager.cpp::initDatacenters()` with the actual FocusGram test-server host and MTProto port.
 2. Keep the matching development RSA key only for isolated test builds.
 3. Confirm the server's `help.getConfig` response advertises reachable DC addresses for the Android device.
 4. Verify login/OTP delivery, session persistence, and account recovery.

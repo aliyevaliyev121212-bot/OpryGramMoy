@@ -77,7 +77,7 @@ replace_one(
 replace_one(
     root / "gradle.properties",
     r'^APP_PACKAGE=.*$',
-    'APP_PACKAGE=com.oprygram.messenger',
+    'APP_PACKAGE=com.focusgram.messenger',
     "Android application package",
 )
 replace_one(
@@ -86,7 +86,7 @@ replace_one(
     'applicationIdSuffix ".debug"',
     "debug application ID suffix",
 )
-print("Applied local OpryGram development settings.")
+print("Applied local FocusGram development settings.")
 print("Bootstrap endpoint and app credentials were not printed.")
 print("Firebase and push are disabled for this local test build; notifications will not work yet.")
 PY
@@ -95,3 +95,4 @@ python3 "$ROOT/scripts/disable-firebase-dev.py"
 python3 "$ROOT/scripts/debrand-client.py"
 python3 "$ROOT/scripts/apply-oprygram-branding.py"
 python3 "$ROOT/scripts/patch-android-features.py"
+python3 "$ROOT/scripts/patch-server-selector.py"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Local workspace verification for OpryGramMoy (no Android SDK or submodules needed).
+# Local workspace verification for FocusGramMoy (no Android SDK or submodules needed).
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
@@ -90,7 +90,7 @@ grep -q 'PLAYSTORE_APP_URL = "";' "$BV"
 grep -q 'IS_BILLING_UNAVAILABLE = true;' "$BV"
 grep -q 'SUPPORTS_PASSKEYS = false;' "$BV"
 grep -q 'CHECK_UPDATES = false;' "$BV"
-grep -q '"com.oprygram.messenger.debug".equals' "$BV"
+grep -q '"com.focusgram.messenger.debug".equals' "$BV"
 grep -q 'MIIBCgKCAQEAOPRYGRAMNEW' "$HS"
 grep -q '0x0123456789abcdef' "$HS"
 
@@ -98,11 +98,11 @@ echo "5) Testing scripts/patch-android-features.py against fixture..."
 TMP_ANDROID=$(mktemp -d)
 mkdir -p "$TMP_ANDROID/TMessagesProj/src/main"
 OPRYGRAM_CLIENT_DIR="$TMP_ANDROID" python3 scripts/patch-android-features.py
-test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/oprygram/gifts.json"
-test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/oprygram/nft/01_golden_star.svg"
-test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/NftOrbitView.java"
-test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/OpryGramCatalog.java"
-test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/oprygram/ui/OpryGramFonts.java"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/focusgram/gifts.json"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/assets/focusgram/nft/01_golden_star.svg"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/focusgram/ui/NftOrbitView.java"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/focusgram/ui/FocusGramCatalog.java"
+test -f "$TMP_ANDROID/TMessagesProj/src/main/java/com/focusgram/ui/FocusGramFonts.java"
 rm -rf "$TMP_ANDROID"
 
 echo "6) Checking submodule pins match docs/UPSTREAMS.md..."
@@ -111,4 +111,4 @@ CLIENT_PIN=$(git ls-tree HEAD android/gramsrv-telegram | awk '{print $3}')
 if [ -n "$GRAMSRV_PIN" ]; then grep -q "$GRAMSRV_PIN" docs/UPSTREAMS.md; fi
 if [ -n "$CLIENT_PIN" ]; then grep -q "$CLIENT_PIN" docs/UPSTREAMS.md; fi
 
-echo "All OpryGramMoy checks passed."
+echo "All FocusGramMoy checks passed."

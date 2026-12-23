@@ -1,4 +1,4 @@
-name: OpryGram Android debug build
+name: FocusGram Android debug build
 
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout OpryGram workspace
+      - name: Checkout FocusGram workspace
         uses: actions/checkout@v4
         with:
           submodules: false
@@ -79,7 +79,7 @@ jobs:
         run: |
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
-      - name: Apply local OpryGram development configuration
+      - name: Apply local FocusGram development configuration
         run: bash scripts/configure-android-dev.sh
 
       - name: Build universal debug APK

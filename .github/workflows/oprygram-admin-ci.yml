@@ -1,4 +1,4 @@
-name: OpryGram Admin API & UI verification
+name: FocusGram Admin API & UI verification
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Checkout OpryGram workspace
+      - name: Checkout FocusGram workspace
         uses: actions/checkout@v4
         with:
           submodules: false
@@ -27,7 +27,7 @@ jobs:
           git submodule sync --recursive
           git -c protocol.version=2 submodule update --init --depth 1 backend/gramsrv
 
-      - name: Apply OpryGram admin patches
+      - name: Apply FocusGram admin patches
         run: python3 scripts/apply-admin-patches.py
 
       - name: Set up Go
@@ -50,7 +50,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/gramsrv/cmd/telesrv-admin/web/package-lock.json
 
-      - name: Type-check and build OpryGram Admin React UI
+      - name: Type-check and build FocusGram Admin React UI
         working-directory: backend/gramsrv/cmd/telesrv-admin/web
         run: |
           npm ci

@@ -1,14 +1,14 @@
-name: OpryGram Android release build
+name: FocusGram Android release build
 
 on:
   workflow_dispatch:
     inputs:
       bootstrap_host:
-        description: "OpryGram MTProto server IP or DNS (overrides vars.OPRYGRAM_BOOTSTRAP_HOST)"
+        description: "FocusGram MTProto server IP or DNS (overrides vars.OPRYGRAM_BOOTSTRAP_HOST)"
         required: false
         type: string
       bootstrap_port:
-        description: "OpryGram MTProto port (default 2398)"
+        description: "FocusGram MTProto port (default 2398)"
         required: false
         default: "2398"
         type: string
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout OpryGram workspace
+      - name: Checkout FocusGram workspace
         uses: actions/checkout@v4
         with:
           submodules: false
@@ -81,7 +81,7 @@ jobs:
         run: |
           sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
-      - name: Apply OpryGram configuration and debranding
+      - name: Apply FocusGram configuration and debranding
         env:
           OPRYGRAM_BOOTSTRAP_HOST: ${{ inputs.bootstrap_host || vars.OPRYGRAM_BOOTSTRAP_HOST || '127.0.0.1' }}
           OPRYGRAM_BOOTSTRAP_PORT: ${{ inputs.bootstrap_port || vars.OPRYGRAM_BOOTSTRAP_PORT || '2398' }}
@@ -136,7 +136,7 @@ jobs:
           path: ${{ env.APK_PATH }}
           retention-days: 14
 
-      - name: Upload release to OpryGram server (optional)
+      - name: Upload release to FocusGram server (optional)
         if: vars.SERVER_URL != ''
         env:
           TOKEN: ${{ secrets.CI_UPLOAD_TOKEN }}
@@ -168,7 +168,7 @@ jobs:
           SIZE=$(stat -c%s "$APK_PATH")
           if [ "$SIZE" -gt 52428800 ]; then
             echo "::warning::APK is $((SIZE / 1048576)) MB (>50 MB Bot API limit); sending release notice link instead."
-            MSG=$(printf 'OpryGram %s собран!\nSHA-256: %s\nCert SHA-256: %s\nАртефакт: https://github.com/%s/actions/runs/%s' \
+            MSG=$(printf 'FocusGram %s собран!\nSHA-256: %s\nCert SHA-256: %s\nАртефакт: https://github.com/%s/actions/runs/%s' \
               "$REF_NAME" "$APK_SHA256" "$CERT_SHA256" "${{ github.repository }}" "${{ github.run_id }}")
             curl -sS --fail-with-body \
               -d "chat_id=$CHANNEL_ID" \
@@ -178,6 +178,6 @@ jobs:
             curl -sS --fail-with-body --max-time 300 \
               -F "chat_id=$CHANNEL_ID" \
               -F "document=@$APK_PATH" \
-              -F "caption=OpryGram $REF_NAME | SHA-256: $APK_SHA256" \
+              -F "caption=FocusGram $REF_NAME | SHA-256: $APK_SHA256" \
               "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument"
           fi

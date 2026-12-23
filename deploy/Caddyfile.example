@@ -1,4 +1,4 @@
-# Example Caddy HTTPS reverse-proxy configuration for OpryGram (gramsrv).
+# Example Caddy HTTPS reverse-proxy configuration for FocusGram (gramsrv).
 # Replace example.com with your real domain.
 #
 # IMPORTANT:
@@ -8,7 +8,7 @@
 # - Configure TELESRV_TRUSTED_PROXY_CIDRS in gramsrv's .env so rate limits see real client IPs.
 
 # Public links / web / WebSocket endpoint
-oprygram.example.com {
+focusgram.example.com {
     encode gzip zstd
 
     header {
@@ -27,7 +27,7 @@ oprygram.example.com {
 }
 
 # Private OWNER / ADMIN console (telesrv-admin) — restrict access!
-admin.oprygram.example.com {
+admin.focusgram.example.com {
     encode gzip zstd
 
     @blocked not remote_ip 127.0.0.1/32 10.0.0.0/8 100.64.0.0/10 192.168.0.0/16

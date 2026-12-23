@@ -1,4 +1,4 @@
-# OpryGram roadmap
+# FocusGram roadmap
 
 ## Stage 0: Repository bootstrap
 
@@ -16,16 +16,16 @@
 
 ## Stage 2: Android client foundation
 
-- [ ] Set application ID to `com.oprygram.messenger`
+- [ ] Set application ID to `com.focusgram.messenger`
 - [ ] Replace app name, logos, resources, links, and update configuration
-- [ ] Replace Telegram API credentials with OpryGram-owned credentials
+- [ ] Replace Telegram API credentials with FocusGram-owned credentials
 - [ ] Replace or disable upstream Firebase/push configuration
 - [ ] Patch DC endpoints and server public-key configuration
 - [ ] Build and install a debug APK
 
 ## Stage 3: Core messaging
 
-- [ ] Registration and login on the OpryGram backend
+- [ ] Registration and login on the FocusGram backend
 - [ ] Private chats and message history
 - [ ] Groups and channels
 - [ ] Media upload and download
